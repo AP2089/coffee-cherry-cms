@@ -31,12 +31,21 @@ export default defineNuxtConfig({
     },
   },
 
+  routeRules: {
+    '/**': {
+      headers: {
+        'X-Robots-Tag': 'noindex, nofollow, noarchive, nosnippet, noimageindex',
+      },
+    },
+  },
+
   app: {
     head: {
       title: 'coffee cherry · cms',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'robots', content: 'noindex, nofollow, noarchive, nosnippet, noimageindex' },
         { name: 'theme-color', content: '#0E0C0A' },
       ],
       link: [

@@ -37,8 +37,10 @@ jobs:
           username: ${{ secrets.VPS_USER }}
           password: ${{ secrets.VPS_PASSWORD }}
           port: 22
-          command_timeout: 30m
+          command_timeout: 40m
+          request_pty: true
           script: |
+            set -e
             cd /opt/coffee-cherry/cms
 
             git fetch origin
@@ -46,4 +48,8 @@ jobs:
 
             cd /opt/coffee-cherry
 
-            docker compose up -d --build cms
+            docker builder prune -f --filter until=48h || true
+            export DOCKER_BUILDKIT=1
+            export BUILDKIT_PROGRESS=plain
+            docker compose build cms
+            docker compose up -d cms
